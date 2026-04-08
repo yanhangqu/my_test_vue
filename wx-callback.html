@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>微信登录回调</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const urlParams = new URLSearchParams(window.location.search)
+      const code = urlParams.get('code')
+      const state = urlParams.get('state')
+      const error = urlParams.get('error')
+
+      const sendLoginMessage = data => {
+        const targetWindow = window.parent
+        if (targetWindow) {
+          targetWindow.postMessage(data, 'https://wwwtest.starfilmai.com')
+        }
+      }
+
+      if (code) {
+        sendLoginMessage({
+          type: 'login_success',
+          code: code,
+          state: state
+        })
+      } else if (error === 'access_denied') {
+        sendLoginMessage({
+          type: 'login_cancel',
+          state: state
+        })
+      } else {
+        sendLoginMessage({
+          type: 'login_expire',
+          state: state
+        })
+      }
+    </script>
+  </body>
+</html>

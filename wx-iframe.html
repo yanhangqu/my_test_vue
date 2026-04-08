@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>微信登录中间页</title>
+    <style>
+      /* 适配你主页面iframe的尺寸，消除边距 */
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent; /* 透明背景，和主页面融合 */
+      }
+      /* 微信二维码iframe尺寸和你主页面保持一致（240x240） */
+      #wechat-qr-iframe {
+        width: 240px;
+        height: 240px;
+        border: none;
+        display: block;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // 1. 获取主页面传递的state参数（保证每个二维码state唯一）
+      const urlParams = new URLSearchParams(window.location.search)
+      const state = urlParams.get('state') || Math.random().toString(36).substr(2, 10)
+
+      // 2. 拼接和你主代码一致的微信登录链接（参数完全复用）
+      const appid = 'wxe56c419bd2ac04e9' // 和你Vue代码中的appid一致
+      const baseDomain = 'https://wwwtest.starfilmai.com'
+      const redirectUri = encodeURIComponent(`${baseDomain}/wx-callback.html`) // 和你回调页一致
+      const wechatLoginUrl = `https://open.weixin.qq.com/connect/qrconnect?appid=${appid}&redirect_uri=${redirectUri}&response_type=code&scope=snsapi_login&state=${state}#wechat_redirect`
+
+      // 3. 动态创建iframe加载微信登录链接
+      const iframe = document.createElement('iframe')
+      iframe.id = 'wechat-qr-iframe'
+      iframe.src = wechatLoginUrl
+      iframe.frameborder = '0'
+      iframe.scrolling = 'no'
+      document.body.appendChild(iframe)
+    </script>
+  </body>
+</html>

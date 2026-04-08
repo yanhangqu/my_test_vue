@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="Starfilmai,Starfilmai AI,Generative AI,AIGC,恒星AI,AI影视,AI剧本,数字人,AI音乐,视频生成,图像生成,图片生成,生成式,人工智能,视频制作"
+    />
+    <title>恒星AI - AI创作平台</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+  <script>
+    // 动态计算 rem 基准值（如 1rem = 16px，但随屏幕宽度缩放）
+    function setRem() {
+      const baseSize = 12 // 基准值（1rem = 12px)
+      const scale = document.documentElement.clientWidth / 1920 // 按设计稿宽度（1920px）缩放
+      document.documentElement.style.fontSize = `${baseSize * scale}px`
+    }
+
+    // 初始化 + 窗口变化时调整
+    setRem()
+    window.addEventListener('resize', setRem)
+  </script>
+</html>

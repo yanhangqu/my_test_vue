@@ -1,0 +1,72 @@
+:root {
+  --color-button-background-transparent: rgba(255, 255, 255, 0.1);
+  --color-text-primary: #ffffff;
+  --color-text-black: #000000;
+  --color-text-title: #ffffff;
+  --color-text-transparent: transparent;
+  --color-border-linear-blue: linear-gradient(90deg, #43cf7c 0%, #00baad 100%);
+  --color-border-linear-green: linear-gradient(180deg, #84fab0 0%, #8fd3f4 100%);
+  --color-button-background-linear-blue: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  --color-button-background-linear-violet: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);
+  --color-button-background-linear-red: linear-gradient(180deg, #ff0844 0%, #ffb199 100%);
+  --color-button-background-linear-orange: linear-gradient(90deg, #f9d423 0%, #ff4e50 100%);
+  --color-button-background-linear-green: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+  --color-button-background-linear-green1: #05fb9e;
+  --color-button-background-linear-neonpink: linear-gradient(180deg, #c471f5 0%, #fa71cd 100%);
+  --color-button-background-linear-tiffanyblue: linear-gradient(90deg, #96deda 0%, #50c9c3 100%);
+  --color-button-background-linear-mintblue: linear-gradient(180deg, #00cdac 0%, #8ddad5 100%);
+  --color-button-background-linear-lavenderpink: linear-gradient(
+    90deg,
+    #5271c4 0%,
+    #b19fff 48%,
+    #eca1fe 100%
+  );
+  --color-button-background-linear-brightpink: linear-gradient(
+    90deg,
+    #b465da 0%,
+    #cf6cc9 33%,
+    #ee609c 66%,
+    #ee609c 100%
+  );
+  --el-menu-base-level-padding: 40px;
+  --el-menu-item-height: 40px;
+  --el-menu-item-font-size: 20px;
+  // --el-menu-hover-bg-color: rgba(255, 255, 255, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: '壹心铠甲黑';
+  src: url('/fonts/black.ttf') format('truetype');
+}
+body {
+  height: 100%;
+  transition:
+    color 0.5s,
+    background-color 0.5s;
+  line-height: 1.6;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  font-size: 15px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
